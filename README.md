@@ -176,3 +176,11 @@ Philosophy: "Connect intelligent models with robust, usable software."
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,2,25,40,100&height=100&section=footer" width="100%" />
 
 </div>
+---
+
+### 📚 More Projects
+
+- **RV32I Team Project** — RISC-V CPU team project with VHDL/RTL, simulation materials, Logisim design, and Arabic guides. [Repository](https://github.com/a-2m-a-r7/rv32i-team-project) · [Complete source archive (v1.0.0)](https://github.com/a-2m-a-r7/rv32i-team-project/releases/tag/v1.0.0)
+- [NEXUS 3D Emergency](https://github.com/a-2m-a-r7/nexus-3d-emergency)
+- [Spectra](https://github.com/a-2m-a-r7/spectra)
+- [Semester Zero](https://github.com/a-2m-a-r7/semester-zero)
