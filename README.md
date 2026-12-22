@@ -184,3 +184,5 @@ Philosophy: "Connect intelligent models with robust, usable software."
 - [NEXUS 3D Emergency](https://github.com/a-2m-a-r7/nexus-3d-emergency)
 - [Spectra](https://github.com/a-2m-a-r7/spectra)
 - [Semester Zero](https://github.com/a-2m-a-r7/semester-zero)
+- **Smart Irrigation FPGA** — Verilog controller with simulation testbench, reports, and documentation. [Private repository](https://github.com/a-2m-a-r7/smart-irrigation-fpga)
+- **Radiation-Tolerant Memory ECC** — VHDL memory/ECC source and simulation documentation. [Private repository](https://github.com/a-2m-a-r7/radiation-tolerant-memory-ecc)
