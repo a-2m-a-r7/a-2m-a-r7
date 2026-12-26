@@ -2,7 +2,13 @@
 
   <img width="100%" src="./assets/hero.svg" alt="Ammar Tahoon — AI Engineering Student and Software Developer" />
 
-  [Portfolio](https://ammartahoun.online/) · [LinkedIn](https://www.linkedin.com/in/ammar-tahoun-822222382) · [Email](mailto:mart33645@gmail.com)
+  <img width="100%" src="./assets/intro.svg" alt="Hi, I'm Ammar Tahoon, AI Engineering Student and Software Developer" />
+
+  <a href="https://ammartahoun.online/"><img src="https://img.shields.io/badge/Portfolio-Visit-67d7df?style=flat-square&logo=googlechrome&logoColor=white&labelColor=101c30" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/ammar-tahoun-822222382"><img src="https://img.shields.io/badge/LinkedIn-Ammar_Tahoon-0A66C2?style=flat-square&logo=linkedin&logoColor=white&labelColor=101c30" alt="LinkedIn" /></a>
+  <a href="https://www.instagram.com/a_2m_a_r7"><img src="https://img.shields.io/badge/Instagram-@a__2m__a__r7-C35B9D?style=flat-square&logo=instagram&logoColor=white&labelColor=101c30" alt="Instagram" /></a>
+  <a href="https://wa.me/201140628954"><img src="https://img.shields.io/badge/WhatsApp-Chat-25A864?style=flat-square&logo=whatsapp&logoColor=white&labelColor=101c30" alt="WhatsApp" /></a>
+  <a href="mailto:mart33645@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-B85D55?style=flat-square&logo=gmail&logoColor=white&labelColor=101c30" alt="Email" /></a>
 
   [Skills](#skills) · [Featured](#featured-projects) · [Engineering](#engineering-projects) · [Completed collection](#completed-projects) · [Languages](#languages) · [Toolkit](#technical-toolkit)
 
@@ -12,25 +18,7 @@
 
 I'm Ammar Tahoon, an AI Engineering student at Innovation University in Egypt. I build software that connects intelligent models with practical, usable interfaces. My interests include machine learning, computer vision, NLP and software engineering.
 
-## Skills
-
-The bars show how many of the 14 showcased projects demonstrate each skill. Projects can appear in multiple categories. Counts reflect project coverage, not proficiency ratings.
-
-<img width="100%" src="./assets/skills-coverage.svg" alt="Skills by number of showcased projects" />
-
-<details>
-<summary>Projects behind each skill</summary>
-
-| Skill | Projects |
-| :--- | :--- |
-| Web & UI | [DataCamp Student Club](https://github.com/a-2m-a-r7/datacamp-student-club), [Ammar Tahoon Portfolio](https://github.com/a-2m-a-r7/ammar-tahoun-), [AI Quest: Engineer Path](https://github.com/a-2m-a-r7/ai-quest-engineer-path), [SmartMall AI OS](https://github.com/a-2m-a-r7/smartmall-ai-os), [NEXUS 3D Emergency](https://github.com/a-2m-a-r7/nexus-3d-emergency), [Base Calc 2](https://github.com/a-2m-a-r7/base-calc-2), [Volunteer Presentation](https://github.com/a-2m-a-r7/volunteer-presentation), [Spectra](https://github.com/a-2m-a-r7/spectra), [Semester Zero](https://github.com/a-2m-a-r7/semester-zero) |
-| AI & data | [DataCamp Student Club](https://github.com/a-2m-a-r7/datacamp-student-club), [SmartMall AI OS](https://github.com/a-2m-a-r7/smartmall-ai-os), [Semester Zero](https://github.com/a-2m-a-r7/semester-zero) |
-| Desktop applications | [AI Quest: Engineer Path](https://github.com/a-2m-a-r7/ai-quest-engineer-path), [CircuitSim Pro](https://github.com/a-2m-a-r7/circuit-sim-pro), [Dino Game Pro](https://github.com/a-2m-a-r7/dino-game-pro) |
-| Simulation & modeling | [NEXUS 3D Emergency](https://github.com/a-2m-a-r7/nexus-3d-emergency), [CircuitSim Pro](https://github.com/a-2m-a-r7/circuit-sim-pro), [RV32I Team Project](https://github.com/a-2m-a-r7/rv32i-team-project), [Spectra](https://github.com/a-2m-a-r7/spectra), [Smart Irrigation FPGA](https://github.com/a-2m-a-r7/smart-irrigation-fpga), [Radiation-Tolerant Memory ECC](https://github.com/a-2m-a-r7/radiation-tolerant-memory-ecc) |
-| Digital logic | [RV32I Team Project](https://github.com/a-2m-a-r7/rv32i-team-project), [Smart Irrigation FPGA](https://github.com/a-2m-a-r7/smart-irrigation-fpga), [Radiation-Tolerant Memory ECC](https://github.com/a-2m-a-r7/radiation-tolerant-memory-ecc) |
-| Backend & databases | [DataCamp Student Club](https://github.com/a-2m-a-r7/datacamp-student-club), [Ammar Tahoon Portfolio](https://github.com/a-2m-a-r7/ammar-tahoun-), [NEXUS 3D Emergency](https://github.com/a-2m-a-r7/nexus-3d-emergency), [Spectra](https://github.com/a-2m-a-r7/spectra), [Semester Zero](https://github.com/a-2m-a-r7/semester-zero) |
-
-</details>
+<img width="100%" src="./assets/snapshot.svg" alt="Overview of the completed project showcase" />
 
 ## Featured projects
 
@@ -179,6 +167,26 @@ More completed work across digital logic, education and applied computing.
   </tr>
 </table>
 
+## Skills
+
+The bars show how many of the 14 showcased projects demonstrate each skill. Projects can appear in multiple categories. Counts reflect project coverage, not proficiency ratings.
+
+<img width="100%" src="./assets/skills-coverage.svg" alt="Skills by number of showcased projects" />
+
+<details>
+<summary>Projects behind each skill</summary>
+
+| Skill | Projects |
+| :--- | :--- |
+| Web & UI | [DataCamp Student Club](https://github.com/a-2m-a-r7/datacamp-student-club), [Ammar Tahoon Portfolio](https://github.com/a-2m-a-r7/ammar-tahoun-), [AI Quest: Engineer Path](https://github.com/a-2m-a-r7/ai-quest-engineer-path), [SmartMall AI OS](https://github.com/a-2m-a-r7/smartmall-ai-os), [NEXUS 3D Emergency](https://github.com/a-2m-a-r7/nexus-3d-emergency), [Base Calc 2](https://github.com/a-2m-a-r7/base-calc-2), [Volunteer Presentation](https://github.com/a-2m-a-r7/volunteer-presentation), [Spectra](https://github.com/a-2m-a-r7/spectra), [Semester Zero](https://github.com/a-2m-a-r7/semester-zero) |
+| AI & data | [DataCamp Student Club](https://github.com/a-2m-a-r7/datacamp-student-club), [SmartMall AI OS](https://github.com/a-2m-a-r7/smartmall-ai-os), [Semester Zero](https://github.com/a-2m-a-r7/semester-zero) |
+| Desktop applications | [AI Quest: Engineer Path](https://github.com/a-2m-a-r7/ai-quest-engineer-path), [CircuitSim Pro](https://github.com/a-2m-a-r7/circuit-sim-pro), [Dino Game Pro](https://github.com/a-2m-a-r7/dino-game-pro) |
+| Simulation & modeling | [NEXUS 3D Emergency](https://github.com/a-2m-a-r7/nexus-3d-emergency), [CircuitSim Pro](https://github.com/a-2m-a-r7/circuit-sim-pro), [RV32I Team Project](https://github.com/a-2m-a-r7/rv32i-team-project), [Spectra](https://github.com/a-2m-a-r7/spectra), [Smart Irrigation FPGA](https://github.com/a-2m-a-r7/smart-irrigation-fpga), [Radiation-Tolerant Memory ECC](https://github.com/a-2m-a-r7/radiation-tolerant-memory-ecc) |
+| Digital logic | [RV32I Team Project](https://github.com/a-2m-a-r7/rv32i-team-project), [Smart Irrigation FPGA](https://github.com/a-2m-a-r7/smart-irrigation-fpga), [Radiation-Tolerant Memory ECC](https://github.com/a-2m-a-r7/radiation-tolerant-memory-ecc) |
+| Backend & databases | [DataCamp Student Club](https://github.com/a-2m-a-r7/datacamp-student-club), [Ammar Tahoon Portfolio](https://github.com/a-2m-a-r7/ammar-tahoun-), [NEXUS 3D Emergency](https://github.com/a-2m-a-r7/nexus-3d-emergency), [Spectra](https://github.com/a-2m-a-r7/spectra), [Semester Zero](https://github.com/a-2m-a-r7/semester-zero) |
+
+</details>
+
 ## Languages
 
 Counts show how many showcased projects list each language or format. Arabic and English interfaces appear together in 5 showcased projects.
@@ -190,6 +198,8 @@ Counts show how many showcased projects list each language or format. Arabic and
 <img width="100%" src="./assets/toolkit.svg" alt="AI and data, web, desktop, digital logic and development tools" />
 
 <div align="center">
+
+  [GitHub activity](https://github.com/a-2m-a-r7?tab=overview) · [Repositories](https://github.com/a-2m-a-r7?tab=repositories)
 
   <img width="100%" src="./assets/footer.svg" alt="Ammar Tahoon" />
 

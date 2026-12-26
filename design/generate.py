@@ -48,7 +48,7 @@ def definitions(accent, secondary):
       <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#416b88"/><stop offset=".34" stop-color="#244b64"/><stop offset=".65" stop-color="#142c43"/><stop offset="1" stop-color="#0b1729"/></linearGradient>
       <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6b93a6"/><stop offset=".25" stop-color="#395f78"/><stop offset=".6" stop-color="#27475e"/><stop offset="1" stop-color="#152c42"/></linearGradient>
       <linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#31566c"/><stop offset=".45" stop-color="#142b40"/><stop offset="1" stop-color="#081422"/></linearGradient>
-      <linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="320" y1="0" x2="800" y2="0"><stop stop-color="#aa814b"/><stop offset=".28" stop-color="#e6c68a"/><stop offset=".45" stop-color="#fff1c3"/><stop offset=".62" stop-color="#d5ae6e"/><stop offset="1" stop-color="#f2dbac"/>
+      <linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="320" y1="0" x2="800" y2="0"><stop stop-color="#72dce9"/><stop offset=".28" stop-color="#bca6f1"/><stop offset=".45" stop-color="#fff1c3"/><stop offset=".62" stop-color="#a9c9f5"/><stop offset="1" stop-color="#72dce9"/>
         <animate attributeName="x1" values="320;320;720;720;320" keyTimes="0;.25;.55;.8;1" dur="8s" repeatCount="indefinite"/>
         <animate attributeName="x2" values="800;800;1200;1200;800" keyTimes="0;.25;.55;.8;1" dur="8s" repeatCount="indefinite"/>
       </linearGradient>
@@ -64,7 +64,7 @@ def definitions(accent, secondary):
 
 
 def avatar_palette(markup):
-    """Map cool illustration colors to the avatar's charcoal, bronze and champagne palette."""
+    """Blend the original cool illustration colors with the avatar's warm accents."""
     stops=[(0,(9,10,13)),(20,(18,18,20)),(40,(31,23,18)),(65,(52,31,20)),
            (95,(81,54,35)),(125,(128,88,59)),(155,(173,115,85)),
            (185,(208,167,127)),(215,(224,208,176)),(245,(240,224,192)),(255,(255,243,217))]
@@ -76,7 +76,8 @@ def avatar_palette(markup):
         for (lo,a),(hi,c) in zip(stops,stops[1:]):
             if light <= hi:
                 t=max(0,(light-lo)/(hi-lo))
-                return '#'+''.join(f'{round(x+(y-x)*t):02x}' for x,y in zip(a,c))
+                warm=[x+(y-x)*t for x,y in zip(a,c)]
+                return '#'+''.join(f'{round(.72*original+.28*gold):02x}' for original,gold in zip((r,g,b),warm))
         return '#fff3d9'
     return re.sub(r'#[0-9a-fA-F]{6}\b',convert,markup)
 
@@ -134,7 +135,7 @@ def projected_sphere(cx, cy, radius):
 
 
 def hero():
-    accent, secondary = '#e0d0b0', '#ad7355'
+    accent, secondary = '#64d8ef', '#a99dff'
     s=['<rect width="1120" height="300" rx="18" fill="url(#bg)"/>',
        '<rect width="1120" height="300" rx="18" fill="url(#grid)" opacity=".35"/>',
        '<ellipse cx="560" cy="126" rx="365" ry="150" fill="url(#aura)" opacity=".55"/>']
@@ -156,7 +157,7 @@ def hero():
         y=224+i*15
         d=f'M0 {y}C190 {y-43} 340 {y+35} 555 {y+3}S920 {y-33} 1120 {y+1}'
         wave=f'M0 {y}C190 {y-24} 340 {y+18} 555 {y+3}S920 {y-17} 1120 {y+1}'
-        s.append(path(d,'url(#metal)',1.2,.42-i*.045))
+        s.append(path(d,'url(#wire)',1.2,.55-i*.045))
         s.append(f'<path d="{d}" fill="none" stroke="#e0d0b0" stroke-width="1" opacity=".5" stroke-dasharray="16 220" class="motion"><animate attributeName="d" values="{d};{wave};{d}" dur="{12+i}s" repeatCount="indefinite"/><animate attributeName="stroke-dashoffset" from="236" to="0" dur="{6+i}s" repeatCount="indefinite"/></path>')
     s += [text(560,43,'ENGINEERING  /  PORTFOLIO',11,'#d0b090','Consolas, monospace','text-anchor="middle" letter-spacing="3"'),
           text(560,119,'Ammar Tahoon',65,'url(#foil)','Georgia, Times New Roman, serif','text-anchor="middle" letter-spacing="-2" class="foilText"'),
@@ -164,7 +165,7 @@ def hero():
           path('M454 177H666','url(#metal)',1.2,.8),
           text(560,199,'MACHINE LEARNING  /  SOFTWARE  /  DIGITAL SYSTEMS',10,'#d0b090','Consolas, monospace','text-anchor="middle" letter-spacing="1.2"'),
           '<rect x="1" y="1" width="1118" height="298" rx="17" fill="none" stroke="#a08060" stroke-opacity=".7"/>']
-    return svg(1120,300,'Ammar Tahoon engineering portfolio, in charcoal and champagne gold',accent,secondary,''.join(s))
+    return svg(1120,300,'Ammar Tahoon engineering portfolio in cyan, violet and champagne',accent,secondary,''.join(s))
 
 
 class Iso:
@@ -657,6 +658,54 @@ def languages():
     return svg(1120,170,'Programming languages and web formats','#d0b090','#ad7355',''.join(s))
 
 
+def intro():
+    """A self-contained typing animation with a reduced-motion fallback."""
+    lines=("Hi, I'm Ammar Tahoon", "AI Engineering Student",
+           "Software Developer", "Building web and desktop applications",
+           "Exploring AI and digital systems")
+    duration=len(lines)*4
+    s=['<rect x="1" y="1" width="1118" height="58" rx="10" fill="url(#bg)" stroke="#527d8c" stroke-opacity=".6"/>',
+       '<style>.introFallback{display:none} @media (prefers-reduced-motion: reduce){.introFallback{display:inline}}</style>']
+    for i,line in enumerate(lines):
+        width=len(line)*12+4
+        x=560-width/2
+        start=i*4
+        def timeline(points):
+            merged={0:points[0][1],duration:points[-1][1]}
+            for time,value in points: merged[time]=value
+            ordered=sorted(merged.items())
+            return ';'.join(str(v) for _,v in ordered),';'.join(f'{t/duration:.5f}' for t,_ in ordered)
+        if start:
+            opacity,ot=timeline([(0,0),(start,0),(start+.05,1),(start+3.7,1),(start+3.8,0)])
+            widths,wt=timeline([(0,0),(start,0),(start+1.6,width),(start+3.7,width),(start+3.8,0)])
+        else:
+            opacity,ot=timeline([(0,1),(3.7,1),(3.8,0)])
+            widths,wt=timeline([(0,0),(1.6,width),(3.7,width),(3.8,0)])
+        s.append(f'<defs><clipPath id="typing{i}"><rect x="{x}" y="10" width="{width}" height="40"><animate attributeName="width" values="{widths}" keyTimes="{wt}" dur="{duration}s" repeatCount="indefinite"/></rect></clipPath></defs>')
+        s.append(f'<g class="motion" opacity="{1 if i==0 else 0}"><animate attributeName="opacity" values="{opacity}" keyTimes="{ot}" dur="{duration}s" repeatCount="indefinite"/>')
+        s.append(f'<g clip-path="url(#typing{i})">'+text(x,37,line,20,'#9ce6ef','Consolas, monospace')+'</g></g>')
+    s.append('<g class="introFallback">'+text(560,37,lines[0],20,'#9ce6ef','Consolas, monospace','text-anchor="middle"')+'</g>')
+    return svg(1120,60,'Introduction: '+lines[0],'#64d8ef','#a99dff',''.join(s))
+
+
+def snapshot():
+    languages_used={name for langs in LANGUAGES.values() for name in langs}
+    items=[('Completed projects',len(PROJECTS)),('Skill areas',len(SKILLS)),
+           ('Languages & formats',len(languages_used)),('Bilingual interfaces',len(INTERFACES))]
+    colors=['#64d8ef','#a99dff','#e0c48f','#72dacc']
+    s=['<rect width="1120" height="112" rx="14" fill="url(#bg)"/>',
+       '<rect width="1120" height="112" rx="14" fill="url(#grid)"/>']
+    for i,((label,count),color) in enumerate(zip(items,colors)):
+        x=16+i*274
+        s.append(f'<rect x="{x}" y="14" width="264" height="84" rx="9" fill="url(#glass)" stroke="{color}" stroke-opacity=".55"/>')
+        s.append(path(f'M{x+14} 28h24',color,2,.9))
+        s.append(text(x+15,72,count,32,color,'Georgia, Times New Roman, serif','font-weight="700"'))
+        s.append(text(x+62,68,label,16,'#f0e0c0'))
+        d=f'M{x+14} 87h236'
+        s.append(moving_dot(d,color,7+i,radius=2))
+    return svg(1120,112,'Showcase overview','#64d8ef','#a99dff',''.join(s))
+
+
 def footer():
     s=['<rect width="1120" height="100" rx="14" fill="url(#bg)"/>']
     for i in range(7):
@@ -694,6 +743,8 @@ def gallery(indices):
 
 def main():
     save('hero.svg',hero())
+    save('intro.svg',intro())
+    save('snapshot.svg',snapshot())
     for i,project in enumerate(PROJECTS,1): save(project[0]+'.svg',card(i,project))
     save('toolkit.svg',toolkit())
     save('languages.svg',languages())
@@ -704,7 +755,13 @@ def main():
 
   <img width="100%" src="./assets/hero.svg" alt="Ammar Tahoon — AI Engineering Student and Software Developer" />
 
-  [Portfolio](https://ammartahoun.online/) · [LinkedIn](https://www.linkedin.com/in/ammar-tahoun-822222382) · [Email](mailto:mart33645@gmail.com)
+  <img width="100%" src="./assets/intro.svg" alt="Hi, I'm Ammar Tahoon, AI Engineering Student and Software Developer" />
+
+  <a href="https://ammartahoun.online/"><img src="https://img.shields.io/badge/Portfolio-Visit-67d7df?style=flat-square&logo=googlechrome&logoColor=white&labelColor=101c30" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/ammar-tahoun-822222382"><img src="https://img.shields.io/badge/LinkedIn-Ammar_Tahoon-0A66C2?style=flat-square&logo=linkedin&logoColor=white&labelColor=101c30" alt="LinkedIn" /></a>
+  <a href="https://www.instagram.com/a_2m_a_r7"><img src="https://img.shields.io/badge/Instagram-@a__2m__a__r7-C35B9D?style=flat-square&logo=instagram&logoColor=white&labelColor=101c30" alt="Instagram" /></a>
+  <a href="https://wa.me/201140628954"><img src="https://img.shields.io/badge/WhatsApp-Chat-25A864?style=flat-square&logo=whatsapp&logoColor=white&labelColor=101c30" alt="WhatsApp" /></a>
+  <a href="mailto:mart33645@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-B85D55?style=flat-square&logo=gmail&logoColor=white&labelColor=101c30" alt="Email" /></a>
 
   [Skills](#skills) · [Featured](#featured-projects) · [Engineering](#engineering-projects) · [Completed collection](#completed-projects) · [Languages](#languages) · [Toolkit](#technical-toolkit)
 
@@ -714,18 +771,7 @@ def main():
 
 I'm Ammar Tahoon, an AI Engineering student at Innovation University in Egypt. I build software that connects intelligent models with practical, usable interfaces. My interests include machine learning, computer vision, NLP and software engineering.
 
-## Skills
-
-The bars show how many of the 14 showcased projects demonstrate each skill. Projects can appear in multiple categories. Counts reflect project coverage, not proficiency ratings.
-
-<img width="100%" src="./assets/skills-coverage.svg" alt="Skills by number of showcased projects" />
-
-<details>
-<summary>Projects behind each skill</summary>
-
-'''+skill_evidence()+'''
-
-</details>
+<img width="100%" src="./assets/snapshot.svg" alt="Overview of the completed project showcase" />
 
 ## Featured projects
 
@@ -745,6 +791,19 @@ More completed work across digital logic, education and applied computing.
 
 '''+gallery(list(range(8,14)))+'''
 
+## Skills
+
+The bars show how many of the 14 showcased projects demonstrate each skill. Projects can appear in multiple categories. Counts reflect project coverage, not proficiency ratings.
+
+<img width="100%" src="./assets/skills-coverage.svg" alt="Skills by number of showcased projects" />
+
+<details>
+<summary>Projects behind each skill</summary>
+
+'''+skill_evidence()+'''
+
+</details>
+
 ## Languages
 
 Counts show how many showcased projects list each language or format. Arabic and English interfaces appear together in 5 showcased projects.
@@ -756,6 +815,8 @@ Counts show how many showcased projects list each language or format. Arabic and
 <img width="100%" src="./assets/toolkit.svg" alt="AI and data, web, desktop, digital logic and development tools" />
 
 <div align="center">
+
+  [GitHub activity](https://github.com/a-2m-a-r7?tab=overview) · [Repositories](https://github.com/a-2m-a-r7?tab=repositories)
 
   <img width="100%" src="./assets/footer.svg" alt="Ammar Tahoon" />
 
