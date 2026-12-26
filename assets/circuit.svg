@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 190" role="img" aria-label="CircuitSim Pro">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101a2d"/><stop offset="1" stop-color="#19394a"/></linearGradient>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#64d2cf" stroke-opacity=".08"/></pattern>
+<clipPath id="clip"><rect width="560" height="190" rx="13"/></clipPath></defs>
+<g clip-path="url(#clip)"><rect width="560" height="190" fill="url(#bg)"/><rect x="345" width="215" height="190" fill="url(#grid)"/>
+<path d="M0 185H560" stroke="#64d2cf" stroke-opacity=".6" stroke-width="3"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="22" y="34" font-size="10" font-weight="600" letter-spacing="1.5" fill="#64d2cf">06 / PHYSICS LAB</text>
+<text x="22" y="76" font-size="23" font-weight="700" fill="#f1f5f9">CircuitSim Pro</text>
+<text x="22" y="105" font-size="15" fill="#c1d4df">Interactive circuit laboratory</text>
+<text x="22" y="157" font-size="12" fill="#64d2cf">C# · WPF · .NET 9</text></g>
+<g><g fill="none" stroke="#64d2cf" stroke-width="2" stroke-linejoin="round"><path d="M382 100h25l8 -17 12 34 12 -34 12 34 12 -34 9 17h49"/><path d="M399 100V61h105v39M399 100v40h105v-40" stroke-opacity=".5"/></g><circle cx="399.0" cy="100.0" r="3" fill="#64d2cf"><animate attributeName="opacity" values=".55;1;.55" dur="4s" repeatCount="indefinite"/></circle><circle cx="504.0" cy="100.0" r="3" fill="#64d2cf"><animate attributeName="opacity" values=".55;1;.55" dur="4s" repeatCount="indefinite"/></circle></g></g></svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 190" role="img" aria-label="AI Quest: Engineer Path">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101a2d"/><stop offset="1" stop-color="#19394a"/></linearGradient>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#aaa6ef" stroke-opacity=".08"/></pattern>
+<clipPath id="clip"><rect width="560" height="190" rx="13"/></clipPath></defs>
+<g clip-path="url(#clip)"><rect width="560" height="190" fill="url(#bg)"/><rect x="345" width="215" height="190" fill="url(#grid)"/>
+<path d="M0 185H560" stroke="#aaa6ef" stroke-opacity=".6" stroke-width="3"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="22" y="34" font-size="10" font-weight="600" letter-spacing="1.5" fill="#aaa6ef">03 / DESKTOP LEARNING</text>
+<text x="22" y="76" font-size="23" font-weight="700" fill="#f1f5f9">AI Quest: Engineer Path</text>
+<text x="22" y="105" font-size="15" fill="#c1d4df">Interactive learning roadmap</text>
+<text x="22" y="157" font-size="12" fill="#aaa6ef">Electron · React · Vite</text></g>
+<g><g fill="none" stroke="#aaa6ef" stroke-opacity=".7"><ellipse cx="457" cy="98" rx="67" ry="24" transform="rotate(-28 457 98)"/><ellipse cx="457" cy="98" rx="67" ry="24" transform="rotate(28 457 98)"/><circle cx="457" cy="98" r="43" stroke-dasharray="3 6"/><animateTransform attributeName="transform" type="rotate" from="0 457 98" to="360 457 98" dur="32s" repeatCount="indefinite"/></g><circle cx="457.0" cy="98.0" r="7" fill="#aaa6ef"><animate attributeName="opacity" values=".55;1;.55" dur="4s" repeatCount="indefinite"/></circle><circle cx="507.0" cy="68.0" r="3" fill="#aaa6ef"><animate attributeName="opacity" values=".55;1;.55" dur="4s" repeatCount="indefinite"/></circle></g></g></svg>

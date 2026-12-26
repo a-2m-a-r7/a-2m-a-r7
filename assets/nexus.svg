@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 190" role="img" aria-label="NEXUS 3D Emergency">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101a2d"/><stop offset="1" stop-color="#19394a"/></linearGradient>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#7bc5ed" stroke-opacity=".08"/></pattern>
+<clipPath id="clip"><rect width="560" height="190" rx="13"/></clipPath></defs>
+<g clip-path="url(#clip)"><rect width="560" height="190" fill="url(#bg)"/><rect x="345" width="215" height="190" fill="url(#grid)"/>
+<path d="M0 185H560" stroke="#7bc5ed" stroke-opacity=".6" stroke-width="3"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="22" y="34" font-size="10" font-weight="600" letter-spacing="1.5" fill="#7bc5ed">05 / SIMULATION</text>
+<text x="22" y="76" font-size="23" font-weight="700" fill="#f1f5f9">NEXUS 3D Emergency</text>
+<text x="22" y="105" font-size="15" fill="#c1d4df">Bilingual 3D simulation</text>
+<text x="22" y="157" font-size="12" fill="#7bc5ed">C++17 · React · TypeScript</text></g>
+<g><g fill="none" stroke="#7bc5ed" stroke-opacity=".3"><path d="M386 58h146M386 98h146M386 138h146M410 39v121M457 39v121M505 39v121"/><path d="M390 158l142 -35M390 82l142 -35"/></g><path d="M398 139l59 -15V81l48 -12" fill="none" stroke="#7bc5ed" stroke-width="2.5" stroke-dasharray="6 4"><animate attributeName="stroke-dashoffset" from="0" to="-40" dur="3s" repeatCount="indefinite"/></path><circle r="4" fill="#7bc5ed"><animateMotion path="M398 139l59 -15V81l48 -12" dur="4s" repeatCount="indefinite"/></circle><circle cx="505.0" cy="69.0" r="5" fill="#7bc5ed"><animate attributeName="opacity" values=".55;1;.55" dur="4s" repeatCount="indefinite"/></circle></g></g></svg>
