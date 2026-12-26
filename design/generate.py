@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 from math import sin, cos, pi, exp
 import random
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'assets'
@@ -47,9 +48,9 @@ def definitions(accent, secondary):
       <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#416b88"/><stop offset=".34" stop-color="#244b64"/><stop offset=".65" stop-color="#142c43"/><stop offset="1" stop-color="#0b1729"/></linearGradient>
       <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6b93a6"/><stop offset=".25" stop-color="#395f78"/><stop offset=".6" stop-color="#27475e"/><stop offset="1" stop-color="#152c42"/></linearGradient>
       <linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#31566c"/><stop offset=".45" stop-color="#142b40"/><stop offset="1" stop-color="#081422"/></linearGradient>
-      <linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="490" y2="0"><stop stop-color="#aa814b"/><stop offset=".28" stop-color="#e6c68a"/><stop offset=".45" stop-color="#fff1c3"/><stop offset=".62" stop-color="#d5ae6e"/><stop offset="1" stop-color="#f2dbac"/>
-        <animate attributeName="x1" values="50;50;430;430;50" keyTimes="0;.25;.55;.8;1" dur="8s" repeatCount="indefinite"/>
-        <animate attributeName="x2" values="490;490;870;870;490" keyTimes="0;.25;.55;.8;1" dur="8s" repeatCount="indefinite"/>
+      <linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="320" y1="0" x2="800" y2="0"><stop stop-color="#aa814b"/><stop offset=".28" stop-color="#e6c68a"/><stop offset=".45" stop-color="#fff1c3"/><stop offset=".62" stop-color="#d5ae6e"/><stop offset="1" stop-color="#f2dbac"/>
+        <animate attributeName="x1" values="320;320;720;720;320" keyTimes="0;.25;.55;.8;1" dur="8s" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="800;800;1200;1200;800" keyTimes="0;.25;.55;.8;1" dur="8s" repeatCount="indefinite"/>
       </linearGradient>
       <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6ffff" stop-opacity="0"/><stop offset=".5" stop-color="#c8ffff" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -62,9 +63,28 @@ def definitions(accent, secondary):
     </defs>'''
 
 
+def avatar_palette(markup):
+    """Map cool illustration colors to the avatar's charcoal, bronze and champagne palette."""
+    stops=[(0,(9,10,13)),(20,(18,18,20)),(40,(31,23,18)),(65,(52,31,20)),
+           (95,(81,54,35)),(125,(128,88,59)),(155,(173,115,85)),
+           (185,(208,167,127)),(215,(224,208,176)),(245,(240,224,192)),(255,(255,243,217))]
+    def convert(match):
+        value=match.group()[1:]
+        r,g,b=(int(value[i:i+2],16) for i in (0,2,4))
+        if r >= g >= b and r-b > 15: return match.group()
+        light=.2126*r+.7152*g+.0722*b
+        for (lo,a),(hi,c) in zip(stops,stops[1:]):
+            if light <= hi:
+                t=max(0,(light-lo)/(hi-lo))
+                return '#'+''.join(f'{round(x+(y-x)*t):02x}' for x,y in zip(a,c))
+        return '#fff3d9'
+    return re.sub(r'#[0-9a-fA-F]{6}\b',convert,markup)
+
+
 def svg(width, height, label, accent, secondary, content):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(label)}">'
+    markup=(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(label)}">'
             + definitions(accent, secondary) + content + '</svg>')
+    return avatar_palette(markup)
 
 
 def moving_dot(d, color, duration, begin='0s', radius=3):
@@ -114,47 +134,37 @@ def projected_sphere(cx, cy, radius):
 
 
 def hero():
-    accent, secondary = '#49e4df', '#a998ff'
-    s = ['<rect width="1120" height="350" rx="18" fill="url(#bg)"/>',
-         '<rect width="1120" height="350" rx="18" fill="url(#grid)" opacity=".45"/>',
-         '<ellipse cx="855" cy="156" rx="260" ry="175" fill="url(#aura)"/>',
-         '<ellipse cx="640" cy="310" rx="270" ry="65" fill="url(#aura)" opacity=".4"/>']
-    rng = random.Random(24)
-    s.append('<ellipse cx="928" cy="108" rx="215" ry="115" fill="url(#violetAura)"/>')
-    s.append('<ellipse cx="780" cy="204" rx="200" ry="105" fill="url(#aura)" opacity=".65"/>')
-    for i in range(120):
-        x,y = rng.uniform(14,1106), rng.uniform(12,330)
-        s.append(dot(x,y,rng.choice([.5,.7,1,1.3]),rng.choice(['#8fced6','#e6c78b','#8b9edb']),f'opacity="{rng.uniform(.18,.6):.2f}"'))
-        if i%17==0:
-            s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.8" fill="#c7fff4" class="motion"><animate attributeName="opacity" values=".15;1;.15" dur="{3+i%5}s" repeatCount="indefinite"/></circle>')
-    for x in range(-200,1400,52):
-        s.append(path(f'M{560+(x-560)*.34:.1f} 271 L{x} 350','#54869a',.8,.23))
-    for y in (276,282,291,303,319,338):
-        s.append(path(f'M0 {y}H1120','#54869a',.8,.23))
-    s += ['<ellipse cx="854" cy="290" rx="150" ry="17" fill="#030812" opacity=".65"/>',
-          '<circle cx="854" cy="157" r="124" fill="url(#glass)" opacity=".9"/>',
-          '<circle cx="854" cy="157" r="124" fill="url(#aura)"/>', projected_sphere(854,157,124),
-          '<circle cx="854" cy="157" r="124" fill="none" stroke="url(#wire)" stroke-width="1.6"/>']
-    orbits = ['M680 178 C722 96 902 49 1025 103 C1094 133 1002 209 874 231 C763 251 657 227 680 178Z',
-              'M732 62 C820 30 1004 104 1020 201 C1030 256 886 268 788 198 C709 141 686 82 732 62Z']
-    for i,d in enumerate(orbits):
-        s.append(path(d, accent if i==0 else '#b49cff', 1.5, .7, extra='stroke-dasharray="5 7"'))
-        s.append(moving_dot(d, '#d9fff6' if i==0 else '#dfc4ff', 9+i*4, f'-{i*4}s', 3.5))
-    s.append('<path d="M690 185C748 100 924 57 1037 108" fill="none" stroke="#b9fff3" stroke-width="2.4" stroke-dasharray="18 210" class="motion" filter="url(#glow)"><animate attributeName="stroke-dashoffset" from="228" to="0" dur="5s" repeatCount="indefinite"/></path>')
-    s.append('<ellipse cx="854" cy="288" rx="76" ry="5" fill="url(#aura)" filter="url(#glow)"/>')
-    s += [path('M54 57H270','url(#metal)',1.2),
-          text(54,43,'AT  /  ENGINEERING PORTFOLIO',11,'#e4c48d','Consolas, monospace','letter-spacing="2"'),
-          text(50,137,'Ammar Tahoon',67,'url(#foil)','Georgia, Times New Roman, serif','letter-spacing="-2" class="foilText"'),
-          text(55,177,'AI Engineering Student',24,'#e2f6f4','Arial, sans-serif','font-weight="600"'),
-          text(55,205,'Software Developer  ·  Systems Builder',18,'#a8c6d2'),
-          path('M55 231H501','#4f8190',1,.65),
-          text(55,255,'MACHINE LEARNING',10,'#7fe4dc','Consolas, monospace','letter-spacing="1"'),
-          text(220,255,'SOFTWARE',10,'#7fe4dc','Consolas, monospace','letter-spacing="1"'),
-          text(333,255,'DIGITAL SYSTEMS',10,'#7fe4dc','Consolas, monospace','letter-spacing="1"'),
-          text(55,321,'INNOVATION UNIVERSITY  /  EGYPT',10,'#9ab7c3','Consolas, monospace','letter-spacing="1.5"'),
-          path('M1055 25h38v25M27 300v25h38','#d4b77f',1.4,.85),
-          '<rect x="1" y="1" width="1118" height="348" rx="17" fill="none" stroke="#658b98" stroke-opacity=".65"/>']
-    return svg(1120,350,'Ammar Tahoon engineering portfolio, with an animated neural sphere',accent,secondary,''.join(s))
+    accent, secondary = '#e0d0b0', '#ad7355'
+    s=['<rect width="1120" height="300" rx="18" fill="url(#bg)"/>',
+       '<rect width="1120" height="300" rx="18" fill="url(#grid)" opacity=".35"/>',
+       '<ellipse cx="560" cy="126" rx="365" ry="150" fill="url(#aura)" opacity=".55"/>']
+    rng=random.Random(24)
+    for i in range(92):
+        x,y=rng.uniform(12,1108),rng.uniform(9,285)
+        s.append(dot(x,y,rng.choice([.5,.8,1.2]),rng.choice(['#d0b090','#f0e0c0','#ad7355']),f'opacity="{rng.uniform(.18,.55):.2f}"'))
+        if i%19==0:
+            s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.7" fill="#f0e0c0" class="motion"><animate attributeName="opacity" values=".15;1;.15" dur="{3+i%5}s" repeatCount="indefinite"/></circle>')
+    for cx in (135,985):
+        s.append(f'<circle cx="{cx}" cy="119" r="57" fill="url(#glass)" stroke="url(#metal)" stroke-width="1.5"/>')
+        for r in (51,44,35):
+            s.append(f'<circle cx="{cx}" cy="119" r="{r}" fill="none" stroke="#c4a578" stroke-opacity=".5" stroke-dasharray="2 5"/>')
+        orbit=f'M{cx-57} 119a57 57 0 1 0 114 0a57 57 0 1 0 -114 0'
+        s.append(moving_dot(orbit,'#f0e0c0',12 if cx==135 else 15,radius=2.7))
+    s.append(text(135,131,'AT',34,'url(#metal)','Georgia, Times New Roman, serif','text-anchor="middle"'))
+    s.append(projected_sphere(985,119,32))
+    for i in range(5):
+        y=224+i*15
+        d=f'M0 {y}C190 {y-43} 340 {y+35} 555 {y+3}S920 {y-33} 1120 {y+1}'
+        wave=f'M0 {y}C190 {y-24} 340 {y+18} 555 {y+3}S920 {y-17} 1120 {y+1}'
+        s.append(path(d,'url(#metal)',1.2,.42-i*.045))
+        s.append(f'<path d="{d}" fill="none" stroke="#e0d0b0" stroke-width="1" opacity=".5" stroke-dasharray="16 220" class="motion"><animate attributeName="d" values="{d};{wave};{d}" dur="{12+i}s" repeatCount="indefinite"/><animate attributeName="stroke-dashoffset" from="236" to="0" dur="{6+i}s" repeatCount="indefinite"/></path>')
+    s += [text(560,43,'ENGINEERING  /  PORTFOLIO',11,'#d0b090','Consolas, monospace','text-anchor="middle" letter-spacing="3"'),
+          text(560,119,'Ammar Tahoon',65,'url(#foil)','Georgia, Times New Roman, serif','text-anchor="middle" letter-spacing="-2" class="foilText"'),
+          text(560,157,'AI Engineering Student · Software Developer',21,'#f0e0c0','Arial, sans-serif','text-anchor="middle"'),
+          path('M454 177H666','url(#metal)',1.2,.8),
+          text(560,199,'MACHINE LEARNING  /  SOFTWARE  /  DIGITAL SYSTEMS',10,'#d0b090','Consolas, monospace','text-anchor="middle" letter-spacing="1.2"'),
+          '<rect x="1" y="1" width="1118" height="298" rx="17" fill="none" stroke="#a08060" stroke-opacity=".7"/>']
+    return svg(1120,300,'Ammar Tahoon engineering portfolio, in charcoal and champagne gold',accent,secondary,''.join(s))
 
 
 class Iso:
@@ -437,13 +447,13 @@ PROJECTS = [
      'smartmall-ai-os',mall,'#6de3bb','#64b7ff',None),
     ('nexus','NEXUS 3D Emergency','Simulation','C++17 · React · TypeScript',
      'Bilingual 3D emergency simulation with routing, replay and research labs.',
-     'nexus-3d-emergency',nexus,'#63c7ff','#a9a2ff',None),
+     'nexus-3d-emergency',nexus,'#63c7ff','#a9a2ff','https://nexus-3d-emergency.vercel.app/'),
     ('circuit','CircuitSim Pro','Physics laboratory','C# · WPF · .NET 9',
      'Interactive circuit laboratory with measurements and an oscilloscope view.',
      'circuit-sim-pro',circuit,'#4de1d0','#9baaff',None),
-    ('base-calc','Base Calc 2','Desktop utility','C# · WPF · .NET 9',
-     'Desktop calculator for arithmetic and number base conversions.',
-     'base-calc-2',calculator,'#88b8ff','#c9a9ff',None),
+    ('base-calc','Base Calc 2','Web utility','Web application · Vercel',
+     'Web calculator for chained arithmetic and binary, octal, decimal and hexadecimal conversions.',
+     'base-calc-2',calculator,'#88b8ff','#c9a9ff','https://basecalc2.vercel.app/'),
     ('dino','Dino Game Pro','Game development','C# · WPF · .NET 9',
      'Windows endless runner with smooth gameplay and saved scores.',
      'dino-game-pro',dino,'#b69bff','#f1ad87',None),
@@ -466,6 +476,30 @@ PROJECTS = [
      'VHDL memory and error correction design with simulation documentation.',
      'radiation-tolerant-memory-ecc',memory,'#f0cb8c','#aa9cff',None),
 ]
+
+# Languages are based on repository source files and project documentation.
+# Markup and stylesheet formats are included alongside programming languages.
+LANGUAGES = {
+    'datacamp': ('TypeScript','PL/pgSQL','JavaScript','Python'),
+    'portfolio': ('JavaScript','HTML','CSS'),
+    'ai-quest': ('JavaScript','HTML','CSS'),
+    'smartmall': ('Python','TypeScript','C++'),
+    'nexus': ('TypeScript','C++','JavaScript','Python'),
+    'circuit': ('C#','XAML'),
+    'base-calc': ('HTML','CSS','JavaScript'),
+    'dino': ('C#','XAML'),
+    'rv32i': ('VHDL',),
+    'volunteer': ('HTML','CSS','JavaScript'),
+    'spectra': ('MATLAB','Python','TypeScript','SQL'),
+    'semester-zero': ('Python','JavaScript','HTML','CSS'),
+    'smart-irrigation': ('Verilog',),
+    'rtm-ecc': ('VHDL',),
+}
+INTERFACES = {
+    'datacamp':'Arabic / English', 'ai-quest':'Arabic / English',
+    'nexus':'Arabic / English', 'spectra':'Arabic / English',
+    'semester-zero':'Arabic / English',
+}
 
 
 def card(index, project):
@@ -491,7 +525,7 @@ def card(index, project):
           '<rect y="260" width="640" height="70" fill="#0b1524"/>',
           path('M0 260H640','url(#metal)',1.4,.9),
           text(24,291,title,25,'#f4f5f7','Arial, sans-serif','font-weight="700"'),
-          text(25,315,stack,13,'#a9c4d0','Consolas, monospace'),
+          text(25,315,' · '.join(LANGUAGES[slug]),13,'#a9c4d0','Consolas, monospace'),
           '<rect x="1" y="1" width="638" height="328" rx="14" fill="none" stroke="#7493a2" stroke-opacity=".65"/>']
     body=svg(640,330,title,accent,secondary,''.join(s))
     body=body.replace('<defs>','<defs><clipPath id="artclip"><rect x="0" y="35" width="640" height="220"/></clipPath>',1)
@@ -517,6 +551,22 @@ def toolkit():
     return svg(1120,178,'Technology toolkit','#62d9ce','#a89cff',''.join(s))
 
 
+def languages():
+    names=[('Py','Python'),('TS','TypeScript'),('JS','JavaScript'),('C++','C++'),('C#','C#'),('M','MATLAB'),
+           ('HDL','VHDL'),('V','Verilog'),('SQL','SQL'),('HT','HTML'),('CSS','CSS'),('X','XAML')]
+    s=['<rect width="1120" height="170" rx="15" fill="url(#bg)"/>',
+       '<rect width="1120" height="170" rx="15" fill="url(#grid)"/>']
+    for i,(mark,name) in enumerate(names):
+        x=18+(i%6)*181; y=16+(i//6)*68
+        s.append(f'<rect x="{x}" y="{y}" width="174" height="58" rx="9" fill="url(#glass)" stroke="#9a7955" stroke-opacity=".7"/>')
+        s.append(f'<rect x="{x+8}" y="{y+10}" width="40" height="38" rx="6" fill="#513623" stroke="#d0b090" stroke-opacity=".7"/>')
+        s.append(text(x+28,y+34,mark,12,'#f0e0c0','Consolas, monospace','text-anchor="middle" font-weight="700"'))
+        s.append(text(x+55,y+35,name,16,'#f0e0c0'))
+    d='M24 158H1096'
+    s.extend([path(d,'#d0b090',1,.7),moving_dot(d,'#f0e0c0',7,radius=2.8)])
+    return svg(1120,170,'Programming languages and web formats','#d0b090','#ad7355',''.join(s))
+
+
 def footer():
     s=['<rect width="1120" height="100" rx="14" fill="url(#bg)"/>']
     for i in range(7):
@@ -538,10 +588,14 @@ def gallery(indices):
             if live: links+=f' · <a href="{live}">Live platform</a>'
             if slug=='rv32i': links+=' · <a href="https://github.com/a-2m-a-r7/rv32i-team-project/releases/tag/v1.0.0">Source archive</a>'
             if slug in ('portfolio','rv32i','spectra','semester-zero','smart-irrigation','rtm-ecc'): links+=' · Private repository'
+            language_text=' · '.join(LANGUAGES[slug])
+            interface=f'<br /><strong>Interface</strong> · {INTERFACES[slug]}' if slug in INTERFACES else ''
             cells.append(f'''    <td width="50%" valign="top">
       <a href="{url}"><img width="100%" src="./assets/{slug}.svg" alt="{escape(title)}" /></a><br />
-      <strong>{escape(title)}</strong><br />
+      <strong><a href="{url}">{escape(title)}</a></strong><br />
       {escape(description)}<br />
+      <strong>Languages</strong> · {escape(language_text)}<br />
+      <strong>Tools</strong> · {escape(stack)}{interface}<br />
       {links}
     </td>''')
         rows.append('  <tr>\n'+'\n'.join(cells)+'\n  </tr>')
@@ -552,6 +606,7 @@ def main():
     save('hero.svg',hero())
     for i,project in enumerate(PROJECTS,1): save(project[0]+'.svg',card(i,project))
     save('toolkit.svg',toolkit())
+    save('languages.svg',languages())
     save('footer.svg',footer())
     readme='''<div align="center">
 
@@ -559,7 +614,7 @@ def main():
 
   [Portfolio](https://ammartahoun.online/) · [LinkedIn](https://www.linkedin.com/in/ammar-tahoun-822222382) · [Email](mailto:mart33645@gmail.com)
 
-  [Featured](#featured-projects) · [Engineering](#engineering-projects) · [Completed collection](#completed-projects) · [Toolkit](#technical-toolkit)
+  [Featured](#featured-projects) · [Engineering](#engineering-projects) · [Completed collection](#completed-projects) · [Languages](#languages) · [Toolkit](#technical-toolkit)
 
 </div>
 
@@ -575,7 +630,7 @@ Selected completed projects across AI, learning and web development.
 
 ## Engineering projects
 
-Completed simulations, desktop tools and digital systems.
+Completed simulations, software utilities and digital systems.
 
 '''+gallery(list(range(4,8)))+'''
 
@@ -584,6 +639,10 @@ Completed simulations, desktop tools and digital systems.
 More completed work across digital logic, education and applied computing.
 
 '''+gallery(list(range(8,14)))+'''
+
+## Languages
+
+<img width="100%" src="./assets/languages.svg" alt="Python, TypeScript, JavaScript, C++, C#, MATLAB, VHDL, Verilog, SQL, HTML, CSS and XAML" />
 
 ## Technical toolkit
 
