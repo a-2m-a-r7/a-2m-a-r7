@@ -4,36 +4,38 @@
 
   [Portfolio](https://ammartahoun.online/) · [LinkedIn](https://www.linkedin.com/in/ammar-tahoun-822222382) · [Email](mailto:mart33645@gmail.com)
 
+  [Featured](#featured-projects) · [Engineering](#engineering-projects) · [Completed collection](#completed-projects) · [Toolkit](#technical-toolkit)
+
 </div>
 
 ## About
 
-I'm Ammar Tahoon, an AI Engineering student at Innovation University in Egypt. I build software that connects intelligent models with practical, usable interfaces.
-
-My current interests span machine learning, computer vision, NLP, and software engineering.
+I'm Ammar Tahoon, an AI Engineering student at Innovation University in Egypt. I build software that connects intelligent models with practical, usable interfaces. My interests include machine learning, computer vision, NLP and software engineering.
 
 ## Featured projects
+
+Selected completed projects across AI, learning and web development.
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/a-2m-a-r7/datacamp-student-club"><img width="100%" src="./assets/datacamp.svg" alt="DataCamp Student Club" /></a><br />
       <strong>DataCamp Student Club</strong><br />
-      Bilingual learning portal with an in-browser Python sandbox, AI mentor, and progress tracking.<br />
+      Bilingual learning portal with an in-browser Python sandbox, AI mentor and progress tracking.<br />
       <a href="https://github.com/a-2m-a-r7/datacamp-student-club">Repository</a> · <a href="https://datacamp-student-club.vercel.app/">Live platform</a>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/a-2m-a-r7/ammar-tahoun-"><img width="100%" src="./assets/portfolio.svg" alt="Ammar Tahoon Portfolio" /></a><br />
       <strong>Ammar Tahoon Portfolio</strong><br />
-      Portfolio with interactive case studies and a content dashboard.<br />
-      <a href="https://github.com/a-2m-a-r7/ammar-tahoun-">Repository</a> · <a href="https://ammartahoun.online/">Live portfolio</a>
+      Interactive portfolio with project case studies and a content dashboard.<br />
+      <a href="https://github.com/a-2m-a-r7/ammar-tahoun-">Repository</a> · <a href="https://ammartahoun.online/">Live platform</a> · Private repository
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/a-2m-a-r7/ai-quest-engineer-path"><img width="100%" src="./assets/ai-quest.svg" alt="AI Quest: Engineer Path" /></a><br />
       <strong>AI Quest: Engineer Path</strong><br />
-      Desktop learning roadmap with interactive topics and progress tracking.<br />
+      Gamified desktop roadmap with interactive topics and progress tracking.<br />
       <a href="https://github.com/a-2m-a-r7/ai-quest-engineer-path">Repository</a>
     </td>
     <td width="50%" valign="top">
@@ -47,12 +49,14 @@ My current interests span machine learning, computer vision, NLP, and software e
 
 ## Engineering projects
 
+Completed simulations, desktop tools and digital systems.
+
 <table>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/a-2m-a-r7/nexus-3d-emergency"><img width="100%" src="./assets/nexus.svg" alt="NEXUS 3D Emergency" /></a><br />
       <strong>NEXUS 3D Emergency</strong><br />
-      Bilingual 3D emergency simulation with routing and replay.<br />
+      Bilingual 3D emergency simulation with routing, replay and research labs.<br />
       <a href="https://github.com/a-2m-a-r7/nexus-3d-emergency">Repository</a>
     </td>
     <td width="50%" valign="top">
@@ -78,27 +82,63 @@ My current interests span machine learning, computer vision, NLP, and software e
   </tr>
 </table>
 
-## Further work
+## Completed projects
 
-- [RV32I Team Project](https://github.com/a-2m-a-r7/rv32i-team-project) — RISC-V CPU, RTL and simulation materials. [Source archive](https://github.com/a-2m-a-r7/rv32i-team-project/releases/tag/v1.0.0)
-- [Volunteer Presentation](https://github.com/a-2m-a-r7/volunteer-presentation) — Interactive web presentation for volunteer initiatives.
-- [Spectra](https://github.com/a-2m-a-r7/spectra)
-- [Semester Zero](https://github.com/a-2m-a-r7/semester-zero)
-- [Smart Irrigation FPGA](https://github.com/a-2m-a-r7/smart-irrigation-fpga) — Verilog controller and simulation materials. *Private repository.*
-- [Radiation-Tolerant Memory ECC](https://github.com/a-2m-a-r7/radiation-tolerant-memory-ecc) — VHDL memory and ECC simulation materials. *Private repository.*
+More completed work across digital logic, education and applied computing.
 
-## Tools and technologies
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/a-2m-a-r7/rv32i-team-project"><img width="100%" src="./assets/rv32i.svg" alt="RV32I Team Project" /></a><br />
+      <strong>RV32I Team Project</strong><br />
+      RISC-V CPU team project with RTL, simulation materials and Arabic guides.<br />
+      <a href="https://github.com/a-2m-a-r7/rv32i-team-project">Repository</a> · <a href="https://github.com/a-2m-a-r7/rv32i-team-project/releases/tag/v1.0.0">Source archive</a> · Private repository
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/a-2m-a-r7/volunteer-presentation"><img width="100%" src="./assets/volunteer.svg" alt="Volunteer Presentation" /></a><br />
+      <strong>Volunteer Presentation</strong><br />
+      Interactive web presentation for volunteer club initiatives.<br />
+      <a href="https://github.com/a-2m-a-r7/volunteer-presentation">Repository</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/a-2m-a-r7/spectra"><img width="100%" src="./assets/spectra.svg" alt="Spectra" /></a><br />
+      <strong>Spectra</strong><br />
+      Interactive mathematics, probability and statistics laboratory with MATLAB and Octave experiments.<br />
+      <a href="https://github.com/a-2m-a-r7/spectra">Repository</a> · Private repository
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/a-2m-a-r7/semester-zero"><img width="100%" src="./assets/semester-zero.svg" alt="Semester Zero" /></a><br />
+      <strong>Semester Zero</strong><br />
+      Bilingual study platform for organizing course materials, practice questions, schedules and progress.<br />
+      <a href="https://github.com/a-2m-a-r7/semester-zero">Repository</a> · Private repository
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/a-2m-a-r7/smart-irrigation-fpga"><img width="100%" src="./assets/smart-irrigation.svg" alt="Smart Irrigation FPGA" /></a><br />
+      <strong>Smart Irrigation FPGA</strong><br />
+      Verilog irrigation controller with simulation testbench, reports and documentation.<br />
+      <a href="https://github.com/a-2m-a-r7/smart-irrigation-fpga">Repository</a> · Private repository
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/a-2m-a-r7/radiation-tolerant-memory-ecc"><img width="100%" src="./assets/rtm-ecc.svg" alt="Radiation-Tolerant Memory ECC" /></a><br />
+      <strong>Radiation-Tolerant Memory ECC</strong><br />
+      VHDL memory and error correction design with simulation documentation.<br />
+      <a href="https://github.com/a-2m-a-r7/radiation-tolerant-memory-ecc">Repository</a> · Private repository
+    </td>
+  </tr>
+</table>
 
-**AI and data** · Python, PyTorch, TensorFlow, OpenCV, scikit-learn, pandas, NumPy
+## Technical toolkit
 
-**Web** · React, TypeScript, JavaScript, Tailwind CSS, Node.js, Firebase
-
-**Desktop and engineering** · C#, .NET, WPF, Electron, VHDL, Verilog
-
-**Development** · Git, GitHub, Docker, VS Code, Jupyter
-
----
+<img width="100%" src="./assets/toolkit.svg" alt="AI and data, web, desktop, digital logic and development tools" />
 
 <div align="center">
-  <sub>Explore more at <a href="https://ammartahoun.online/">ammartahoun.online</a></sub>
+
+  <img width="100%" src="./assets/footer.svg" alt="Ammar Tahoon" />
+
+  [Explore the portfolio](https://ammartahoun.online/) · [Connect on LinkedIn](https://www.linkedin.com/in/ammar-tahoun-822222382)
+
 </div>
