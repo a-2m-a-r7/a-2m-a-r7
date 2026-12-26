@@ -501,6 +501,96 @@ INTERFACES = {
     'semester-zero':'Arabic / English',
 }
 
+# Each entry names the showcased projects that demonstrate the skill.
+SKILLS = [
+    ('Web & UI', 'Interactive interfaces and web applications',
+     ('datacamp','portfolio','ai-quest','smartmall','nexus','base-calc','volunteer','spectra','semester-zero')),
+    ('AI & data', 'AI assistance, analytics and intelligent systems',
+     ('datacamp','smartmall','semester-zero')),
+    ('Desktop applications', 'Native and Electron desktop interfaces',
+     ('ai-quest','circuit','dino')),
+    ('Simulation & modeling', 'Interactive models and simulation work',
+     ('nexus','circuit','rv32i','spectra','smart-irrigation','rtm-ecc')),
+    ('Digital logic', 'RTL, FPGA and hardware design',
+     ('rv32i','smart-irrigation','rtm-ecc')),
+    ('Backend & databases', 'Services, persistence and application data',
+     ('datacamp','portfolio','nexus','spectra','semester-zero')),
+]
+LANGUAGE_KIND = {
+    'Python':'Programming language', 'TypeScript':'Programming language',
+    'JavaScript':'Programming language', 'C++':'Programming language',
+    'C#':'Programming language', 'MATLAB':'Numerical computing',
+    'VHDL':'Hardware description', 'Verilog':'Hardware description',
+    'SQL':'Database language', 'PL/pgSQL':'Database language',
+    'HTML':'Markup', 'CSS':'Styling', 'XAML':'Interface markup',
+}
+
+
+def coverage_panel(label, entries, total):
+    """Render project coverage, with static bars underneath the animated layer."""
+    columns=2
+    rows=(len(entries)+columns-1)//columns
+    height=83+rows*94+30
+    s=[f'<rect width="1120" height="{height}" rx="16" fill="url(#bg)"/>',
+       f'<rect width="1120" height="{height}" rx="16" fill="url(#grid)" opacity=".5"/>',
+       '<ellipse cx="955" cy="38" rx="220" ry="70" fill="url(#aura)"/>']
+    # Fine flowing lines echo the profile banner.
+    for i in range(4):
+        d=f'M700 {40+i*6}C790 {4+i*6} 890 {72+i*3} 982 {30+i*4}S1080 {12+i*5} 1120 {25+i*5}'
+        s.append(path(d,'url(#metal)',1,.25))
+        s.append(f'<path d="{d}" fill="none" stroke="#e0d0b0" stroke-opacity=".55" stroke-dasharray="12 160" class="motion"><animate attributeName="stroke-dashoffset" from="172" to="0" dur="{7+i}s" repeatCount="indefinite"/></path>')
+    s.append(text(24,34,label,24,'#f0e0c0','Georgia, Times New Roman, serif','font-weight="700"'))
+    s.append(text(25,55,f'Coverage across {total} showcased projects',13,'#d0b090','Consolas, monospace'))
+    for i,(name,detail,count) in enumerate(entries):
+        if not 0 <= count <= total: raise ValueError('Invalid project coverage')
+        x=18+(i%columns)*550; y=72+(i//columns)*94
+        start=x+18; track=496; target=round(track*count/total,2); bar_y=y+63
+        clip=f'bar{i}'
+        s.append(f'<rect x="{x}" y="{y}" width="532" height="83" rx="10" fill="url(#glass)" stroke="#78583d" stroke-opacity=".8"/>')
+        s.append(text(start,y+27,name,19,'#f0e0c0','Arial, sans-serif','font-weight="700"'))
+        s.append(text(x+512,y+26,f'{count} / {total}',13,'#e0c090','Consolas, monospace','text-anchor="end"'))
+        s.append(text(start,y+47,detail,13,'#d0b090'))
+        s.append(f'<rect x="{start}" y="{bar_y}" width="{track}" height="9" rx="4.5" fill="#1f1712" stroke="#795536" stroke-width=".7"/>')
+        s.append(f'<rect x="{start}" y="{bar_y}" width="{target}" height="9" rx="4.5" fill="url(#metal)" opacity=".78"/>')
+        s.append(f'<g class="motion"><rect x="{start}" y="{bar_y}" width="{target}" height="9" rx="4.5" fill="url(#metal)"><animate attributeName="width" values="0;0;{target}" keyTimes="0;{.04+i*.025:.3f};1" dur="1.7s" fill="freeze"/></rect></g>')
+        for tick in range(1,total):
+            tx=start+track*tick/total
+            s.append(path(f'M{tx:.1f} {bar_y+1}v7','#1f1712',1,.55))
+        s.append(f'<defs><clipPath id="{clip}"><rect x="{start}" y="{bar_y}" width="{target}" height="9" rx="4.5"/></clipPath></defs>')
+        if count:
+            s.append(f'<g class="motion" clip-path="url(#{clip})"><rect x="{start-45}" y="{bar_y}" width="45" height="9" fill="url(#shine)"><animate attributeName="x" from="{start-45}" to="{start+target}" dur="{4+i%3}s" begin="-{i*.4:.1f}s" repeatCount="indefinite"/></rect></g>')
+    s.append(text(25,height-13,'Each segment represents one project.',12,'#d0b090','Consolas, monospace'))
+    return svg(1120,height,label,'#d0b090','#ad7355',''.join(s))
+
+
+def skill_coverage():
+    known={p[0] for p in PROJECTS}
+    entries=[]
+    for name,detail,slugs in SKILLS:
+        if len(set(slugs)) != len(slugs) or not set(slugs) <= known:
+            raise ValueError(f'Invalid project references for {name}')
+        entries.append((name,detail,len(slugs)))
+    return coverage_panel('Skills by project',entries,len(PROJECTS))
+
+
+def language_coverage():
+    names={name for languages in LANGUAGES.values() for name in languages}
+    counts={name:sum(name in langs for langs in LANGUAGES.values()) for name in names}
+    entries=[(name,LANGUAGE_KIND[name],counts[name]) for name in sorted(names,key=lambda n:(-counts[n],n.casefold()))]
+    return coverage_panel('Languages by project',entries,len(PROJECTS))
+
+
+def skill_evidence():
+    projects={p[0]:p for p in PROJECTS}
+    rows=[]
+    for name,detail,slugs in SKILLS:
+        links=[]
+        for slug in slugs:
+            p=projects[slug]
+            links.append(f'[{p[1]}](https://github.com/a-2m-a-r7/{p[5]})')
+        rows.append(f'| {name} | '+', '.join(links)+' |')
+    return '| Skill | Projects |\n| :--- | :--- |\n'+'\n'.join(rows)
+
 
 def card(index, project):
     slug,title,category,stack,description,repo,scene,accent,secondary,live = project
@@ -607,6 +697,8 @@ def main():
     for i,project in enumerate(PROJECTS,1): save(project[0]+'.svg',card(i,project))
     save('toolkit.svg',toolkit())
     save('languages.svg',languages())
+    save('skills-coverage.svg',skill_coverage())
+    save('language-coverage.svg',language_coverage())
     save('footer.svg',footer())
     readme='''<div align="center">
 
@@ -614,13 +706,26 @@ def main():
 
   [Portfolio](https://ammartahoun.online/) · [LinkedIn](https://www.linkedin.com/in/ammar-tahoun-822222382) · [Email](mailto:mart33645@gmail.com)
 
-  [Featured](#featured-projects) · [Engineering](#engineering-projects) · [Completed collection](#completed-projects) · [Languages](#languages) · [Toolkit](#technical-toolkit)
+  [Skills](#skills) · [Featured](#featured-projects) · [Engineering](#engineering-projects) · [Completed collection](#completed-projects) · [Languages](#languages) · [Toolkit](#technical-toolkit)
 
 </div>
 
 ## About
 
 I'm Ammar Tahoon, an AI Engineering student at Innovation University in Egypt. I build software that connects intelligent models with practical, usable interfaces. My interests include machine learning, computer vision, NLP and software engineering.
+
+## Skills
+
+The bars show how many of the 14 showcased projects demonstrate each skill. Projects can appear in multiple categories. Counts reflect project coverage, not proficiency ratings.
+
+<img width="100%" src="./assets/skills-coverage.svg" alt="Skills by number of showcased projects" />
+
+<details>
+<summary>Projects behind each skill</summary>
+
+'''+skill_evidence()+'''
+
+</details>
 
 ## Featured projects
 
@@ -642,7 +747,9 @@ More completed work across digital logic, education and applied computing.
 
 ## Languages
 
-<img width="100%" src="./assets/languages.svg" alt="Python, TypeScript, JavaScript, C++, C#, MATLAB, VHDL, Verilog, SQL, HTML, CSS and XAML" />
+Counts show how many showcased projects list each language or format. Arabic and English interfaces appear together in 5 showcased projects.
+
+<img width="100%" src="./assets/language-coverage.svg" alt="Languages and formats by number of showcased projects" />
 
 ## Technical toolkit
 
